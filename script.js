@@ -24,6 +24,7 @@ numbers.forEach((number)=>{
 
 operations.forEach((operation)=>{
     operation.addEventListener('click',()=>{
+        const op=operation.textContent;
         if(operation.textContent=== "DEL"){
             return delBtn();
         }
@@ -31,16 +32,29 @@ operations.forEach((operation)=>{
             return allClearBtn();
         }
         if(tempArray.length === 0){
+            if(operator!=="=" && number1!==null){
+                operator=op;
+                showArray();
+            }
             return;
         }
-        if(operation.textContent==="="){
+        if(op==="="){
             if(number1===null) return;
             number2=getNum();
             outputDisplay.value=operate(number1,operator,number2);
+            number1=null;
+            operator=null;
             return;
         }
-        number1=getNum();
-        operator=operation.textContent;
+
+        if(number1!==null){
+            number2=getNum();
+            number1=operate(number1,operator,number2);
+            outputDisplay.value=number1;
+        } else {
+            number1=getNum();
+        }
+        operator=op;
         showArray();
     });
 });
