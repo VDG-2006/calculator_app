@@ -11,14 +11,11 @@
     width: 320px;
 }
 
-.input-display{
+.input-display,.output-display{
     width: 100%;
     height: 45px;
-}
-
-.output-display{
-    width: 100%;
-    height: 35px;
+    font-size: 32px;
+    text-align: end;
 }
 
 .keypad{
