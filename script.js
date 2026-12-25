@@ -2,7 +2,6 @@
 let number1=null;
 let operator=null;
 let number2=null;
-let reset=null;
 
 //temporary array
 let tempArray=[];
@@ -24,38 +23,7 @@ numbers.forEach((number)=>{
 
 operations.forEach((operation)=>{
     operation.addEventListener('click',()=>{
-        const op=operation.textContent;
-        if(operation.textContent=== "DEL"){
-            return delBtn();
-        }
-        if(operation.textContent=== "AC"){
-            return allClearBtn();
-        }
-        if(tempArray.length === 0){
-            if(operator!=="=" && number1!==null){
-                operator=op;
-                showArray();
-            }
-            return;
-        }
-        if(op==="="){
-            if(number1===null) return;
-            number2=getNum();
-            outputDisplay.value=operate(number1,operator,number2);
-            number1=null;
-            operator=null;
-            return;
-        }
-
-        if(number1!==null){
-            number2=getNum();
-            number1=operate(number1,operator,number2);
-            outputDisplay.value=number1;
-        } else {
-            number1=getNum();
-        }
-        operator=op;
-        showArray();
+        handleOperation(operation.textContent);        
     });
 });
 
@@ -126,3 +94,56 @@ function operate(a,operator,b){
     }
     return result;
 }
+
+function handleOperation(op){
+    if(op=== "DEL"){
+        return delBtn();
+    }
+    if(op=== "AC"){
+        return allClearBtn();
+    }
+    if(tempArray.length === 0){
+        if(op!=="=" && number1!==null){
+            operator=op;
+            showArray();
+        }
+        return;
+    }
+    if(op==="="){
+        if(number1===null) return;
+        number2=getNum();
+        outputDisplay.value=operate(number1,operator,number2);
+        number1=null;
+        operator=null;
+        return;
+    }
+
+    if(number1!==null){
+        number2=getNum();
+        number1=operate(number1,operator,number2);
+        outputDisplay.value=number1;
+    } else {
+        number1=getNum();
+    }
+    operator=op;
+    showArray();
+}
+
+document.addEventListener('keydown',(e)=>{
+    const key=e.key;
+    if(key==="/"|| key==="Enter"){
+        e.preventDefault();
+    }
+    if((key>="0" && key<="9") || key==="."){
+        pushDigit(key);
+        showArray();
+    } else if(["+","-","*","/"].includes(key)){
+        handleOperation(key);
+    } else if(key==="Enter" || key==="="){
+        handleOperation("=");
+    } else if(key==="Backspace"){
+        handleOperation("DEL");
+    } else if(key==="Escape"){
+        handleOperation("AC");
+    }
+});
