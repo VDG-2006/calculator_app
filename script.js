@@ -44,3 +44,71 @@ operations.forEach((operation)=>{
         showArray();
     });
 });
+
+function showArray(){
+    let text="";
+    if(number1!=null){
+        text=number1+ " "+operator+" ";
+    }
+    inputDisplay.value=text+tempArray.join("");
+}
+
+function delBtn(){
+    tempArray.pop();
+    showArray();
+}
+
+function pushDigit(digit){
+    if(digit==="." && tempArray.includes(".")) return;
+    if(digit==="." && tempArray.length===0) tempArray.push("0");
+    if(tempArray.length==1 && tempArray[0]=="0" && digit!==".") tempArray.pop();
+    tempArray.push(digit);
+}
+
+function getNum(){
+    const num=tempArray.join("");
+    tempArray=[];
+    return num;
+}
+
+function allClearBtn(){
+    tempArray=[];
+    number1=null;
+    operator=null;
+    number2=null;
+    inputDisplay.value="";
+    outputDisplay.value="";
+    showArray();
+}
+
+function add(a,b) { return a+b; }
+function subtract(a,b) { return a-b; }
+function multiply(a,b) { return a*b; }
+function divide(a,b) { return a/b; }
+
+function operate(a,operator,b){
+    let result;
+    a=Number(a);
+    b=Number(b);
+    switch(operator){
+        case "+":
+            result=add(a,b);
+            break;
+        case "-":
+            result=subtract(a,b);
+            break;
+        case "*":
+            result=multiply(a,b);
+            break;
+        case "/":
+            if(b===0){
+                result="Cannot divide by 0";
+                break;
+            }
+            result=divide(a,b);
+            break;
+        default:
+            result="Invalid Logic";
+    }
+    return result;
+}
